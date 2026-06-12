@@ -1,0 +1,10 @@
+--extra-index-url https://download.pytorch.org/whl/cu121
+earthengine-api
+geemap
+geopandas
+segment-geospatial
+torch
+torchvision
+rasterio
+shapely
+pyproj
