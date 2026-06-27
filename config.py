@@ -1,4 +1,7 @@
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -20,6 +23,10 @@ NDVI_DROP_THRESHOLD = -0.15
 GEE_PROJECT_ID = "earth-engine-project-460321" 
 
 # SAM Parameters
-# vit_b uses approx 4-6GB VRAM, fits well in 8GB RTX 4060
-SAM_MODEL_TYPE = "vit_b"
-SAM_CHECKPOINT = os.path.join(DATA_DIR, "sam_vit_b_01ec64.pth")
+# SAM 3 requires HF_TOKEN in the .env file
+SAM_MODEL_TYPE = "sam3"
+# SAM_TEXT_PROMPT = "forest, trees, vegetation"
+SAM_TEXT_PROMPT = "deforested area, cleared land, barren ground, exposed soil, logging"
+
+if not os.getenv("HF_TOKEN"):
+    print("WARNING: HF_TOKEN is not set in your .env file or environment variables. SAM 3 requires a Hugging Face token.")

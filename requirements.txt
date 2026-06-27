@@ -2,9 +2,11 @@
 earthengine-api
 geemap
 geopandas
-segment-geospatial
+segment-geospatial[samgeo3]
+python-dotenv
 torch
 torchvision
 rasterio
 shapely
 pyproj
+transformers<=4.46.3

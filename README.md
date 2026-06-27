@@ -44,7 +44,15 @@ Install the required packages. Note that the `requirements.txt` is pre-configure
 pip install -r requirements.txt
 ```
 
-### 3. Google Earth Engine Authentication
+### 3. Hugging Face Authentication (SAM 3)
+Because this pipeline uses SAM 3's advanced zero-shot text prompting (via GroundingDINO), you must provide a Hugging Face token.
+* Create an account at [Hugging Face](https://huggingface.co/) and generate a read-access token.
+* Copy the `.env.example` file to `.env` and paste your token inside:
+```
+HF_TOKEN=your_token_here
+```
+
+### 4. Google Earth Engine Authentication
 The temporal analysis runs on Google Earth Engine. You must link your machine to a Google Cloud Project with the Earth Engine API enabled.
 
 ```powershell
